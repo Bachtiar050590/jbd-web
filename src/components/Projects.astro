@@ -9,7 +9,6 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const t = useTranslations(lang);
 
-// Ambil data proyek dari Content Collection Keystatic
 const projects = await getCollection('projects');
 
 const normalizeGallery = (
@@ -50,7 +49,6 @@ const normalizeGallery = (
 <section id="projects" class="py-20 lg:py-28 bg-white border-b border-[#E2E8F0]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <!-- Header -->
     <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E0F2FE] border border-[#0284C7]/20 text-[#0284C7] text-xs font-bold uppercase tracking-wider mb-4">
         {t('proj.badge')}
@@ -63,8 +61,8 @@ const normalizeGallery = (
       </p>
     </div>
 
-    <!-- Asymmetric Bento Grid Dinamis (Self-Adjusting Heights + Multi-Photo Gallery) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start" data-aos="fade-up">
+    <!-- Grid seragam di md/lg agar tidak ada blank spot; mobile tetap fleksibel -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:grid-flow-dense" data-aos="fade-up">
       {projects.map((project, idx) => {
         const title = lang === 'id' ? project.data.titleId : project.data.titleEn;
         const sector = lang === 'id' ? project.data.sectorId : project.data.sectorEn;
@@ -74,24 +72,30 @@ const normalizeGallery = (
         const cover = photos[0] ?? { src: '/images/project-1.jpg', caption: title };
         const cardId = `project-card-${idx}`;
 
+        const heroFrameClass = isFeatured
+          ? 'aspect-[4/5] sm:aspect-[4/3] md:aspect-[21/9]'
+          : 'aspect-[4/5] sm:aspect-[4/3] md:aspect-[4/3]';
+
         return (
           <article
             id={cardId}
-            class={`card-clean overflow-hidden group relative bg-[#0A192F] flex flex-col ${isFeatured ? 'md:col-span-2' : ''}`}
+            class={`card-clean overflow-hidden group relative bg-[#0A192F] flex flex-col justify-between rounded-2xl ${
+              isFeatured ? 'md:col-span-2 lg:col-span-2' : ''
+            }`}
           >
-            <div class="relative w-full overflow-hidden">
+            <div class={`relative w-full overflow-hidden ${heroFrameClass}`}>
               <a
                 href={cover.src}
                 data-project-hero
-                class="luminous block relative w-full overflow-hidden"
+                class="luminous block relative w-full h-full overflow-hidden"
               >
                 <img
                   src={cover.src}
                   alt={cover.caption}
                   data-project-hero-img
-                  class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 block"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90 block"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/45 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/55 to-transparent"></div>
 
                 {photos.length > 1 && (
                   <span class="absolute top-4 right-4 px-2.5 py-1 rounded-lg bg-[#0A192F]/85 text-white text-xs font-semibold border border-white/15 backdrop-blur-sm">
@@ -99,14 +103,14 @@ const normalizeGallery = (
                   </span>
                 )}
 
-                <div class={`absolute bottom-0 left-0 right-0 p-6 ${isFeatured ? 'sm:p-8' : ''}`}>
-                  <span class="px-3 py-1 bg-[#0284C7] text-white text-xs font-bold rounded-lg uppercase tracking-wider mb-3 inline-block">
+                <div class={`absolute bottom-0 left-0 right-0 p-5 sm:p-6 ${isFeatured ? 'md:p-8' : ''}`}>
+                  <span class="px-3 py-1 bg-[#0284C7] text-white text-xs font-bold rounded-lg uppercase tracking-wider mb-2.5 inline-block">
                     {sector}
                   </span>
-                  <h3 class={`${isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'} font-extrabold text-white mb-2 font-['Plus_Jakarta_Sans']`}>
+                  <h3 class={`${isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'} font-extrabold text-white mb-1.5 font-['Plus_Jakarta_Sans'] leading-snug`}>
                     {title}
                   </h3>
-                  <p class={`text-sm text-slate-300 ${isFeatured ? 'max-w-xl' : ''}`}>
+                  <p class={`text-sm text-slate-200 line-clamp-2 ${isFeatured ? 'max-w-2xl' : ''}`}>
                     {desc}
                   </p>
                 </div>
@@ -121,7 +125,7 @@ const normalizeGallery = (
                     data-thumb-src={photo.src}
                     data-thumb-caption={photo.caption}
                     aria-label={`${title} - ${photo.caption}`}
-                    class={`shrink-0 w-16 h-12 rounded-lg overflow-hidden border transition-all ${
+                    class={`shrink-0 w-16 h-12 rounded-lg overflow-hidden border transition-all bg-[#0A192F] ${
                       pIdx === 0
                         ? 'border-[#0284C7] ring-2 ring-[#0284C7]/40'
                         : 'border-white/15 opacity-75 hover:opacity-100'
@@ -132,6 +136,7 @@ const normalizeGallery = (
                       alt={photo.caption}
                       class="w-full h-full object-cover"
                       loading="lazy"
+                      onerror="this.closest('button')?.classList.add('hidden')"
                     />
                   </button>
                 ))}
