@@ -1,0 +1,57 @@
+{
+  "titleEn": "Filtration Tank Fabrication & RO System Inspection",
+  "titleId": "Fabrikasi Tangki Filtrasi & Inspeksi Sistem RO",
+  "sectorEn": "Water Treatment & Commissioning",
+  "sectorId": "Pengolahan Air & Komisioning",
+  "descEn": "Workshop fabrication and lifting of flanged filtration vessels, media loading and skid framing in Cicalengka, followed by on-site membrane rack inspection and process water sampling.",
+  "descId": "Fabrikasi dan pengangkatan tangki filtrasi ber-flange, pengisian media serta perakitan rangka skid di Cicalengka, dilanjutkan inspeksi rak membran dan sampling air proses di lapangan.",
+  "image": "/images/projects/cicalengka-filtration-ro/1000164607.jpg",
+  "gallery": [
+    {
+      "image": "/images/projects/cicalengka-filtration-ro/1000164609.jpg",
+      "captionEn": "End-flange and support lug alignment under chain hoist",
+      "captionId": "Pemeriksaan flange ujung dan lug penyangga dengan chain hoist"
+    },
+    {
+      "image": "/images/projects/cicalengka-filtration-ro/1000164608.jpg",
+      "captionEn": "Vessel nozzle and structural mounting inspection",
+      "captionId": "Inspeksi nozzle tangki dan dudukan struktur"
+    },
+    {
+      "image": "/images/projects/cicalengka-filtration-ro/1000164607.jpg",
+      "captionEn": "Horizontal blue steel vessel fabrication in workshop",
+      "captionId": "Fabrikasi tangki baja horizontal di workshop"
+    },
+    {
+      "image": "/images/projects/cicalengka-filtration-ro/1000164606.jpg",
+      "captionEn": "Media loading on top of vessel in Cicalengka (Sep 2026)",
+      "captionId": "Pengisian media di bagian atas tangki di Cicalengka (Sep 2026)"
+    },
+    {
+      "image": "/images/projects/cicalengka-filtration-ro/1000164605.jpg",
+      "captionEn": "Feed tank, booster pump, and cartridge filter housings",
+      "captionId": "Tangki umpan, pompa booster, dan housing filter kartrid"
+    },
+    {
+      "image": "/images/projects/cicalengka-filtration-ro/1000164604.jpg",
+      "captionEn": "Skid frame assembly and welding beside dosing tank",
+      "captionId": "Perakitan rangka skid dan pengelasan di sisi tangki"
+    },
+    {
+      "image": "/images/projects/cicalengka-filtration-ro/1000164603.jpg",
+      "captionEn": "Multi-element membrane rack walkdown and safety check",
+      "captionId": "Inspeksi rak membran multi-modul dan pemeriksaan K3"
+    },
+    {
+      "image": "/images/projects/cicalengka-filtration-ro/1000164602.jpg",
+      "captionEn": "Process piping instrumentation and sample collection",
+      "captionId": "Pengecekan instrumentasi pipa dan pengambilan sampel"
+    },
+    {
+      "image": "/images/projects/cicalengka-filtration-ro/1000164601.jpg",
+      "captionEn": "Manifold valve inspection and water quality sampling",
+      "captionId": "Inspeksi valve manifold dan sampling kualitas air"
+    }
+  ],
+  "featured": true
+}
