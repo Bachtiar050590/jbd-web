@@ -46,10 +46,26 @@ export default config({
         descEn: fields.text({ label: 'Short Description (English)', multiline: true }),
         descId: fields.text({ label: 'Deskripsi Singkat (Indonesia)', multiline: true }),
         image: fields.image({
-          label: 'Project Photo',
+          label: 'Cover / Main Project Photo (Fallback)',
           directory: 'public/images/projects',
           publicPath: '/images/projects/',
         }),
+        gallery: fields.array(
+          fields.object({
+            image: fields.image({
+              label: 'Gallery Photo',
+              directory: 'public/images/projects',
+              publicPath: '/images/projects/',
+            }),
+            captionEn: fields.text({ label: 'Caption (English)' }),
+            captionId: fields.text({ label: 'Caption (Indonesia)' }),
+          }),
+          {
+            label: 'Additional Gallery Photos',
+            itemLabel: (props) =>
+              props.fields.captionEn.value || props.fields.captionId.value || 'Project Photo',
+          }
+        ),
         featured: fields.checkbox({
           label: 'Highlight as Large Featured Card?',
           defaultValue: false,

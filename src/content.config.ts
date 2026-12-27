@@ -15,6 +15,16 @@ const productsCollection = defineCollection({
   }),
 });
 
+const galleryItemSchema = z.union([
+  z.string(),
+  z.object({
+    image: z.string().optional(),
+    src: z.string().optional(),
+    captionEn: z.string().optional(),
+    captionId: z.string().optional(),
+  }),
+]);
+
 const projectsCollection = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/projects' }),
   schema: z.object({
@@ -24,7 +34,8 @@ const projectsCollection = defineCollection({
     sectorId: z.string(),
     descEn: z.string(),
     descId: z.string(),
-    image: z.string(),
+    image: z.string().optional(),
+    gallery: z.array(galleryItemSchema).optional().default([]),
     featured: z.boolean().default(false),
   }),
 });
